@@ -783,7 +783,7 @@ def clean():
 
     folders = ["dataset", "filelists", "logs"]
     # if pyip.inputYesNo(f"Are you sure you want to delete files in {folders}?") == "yes":
-    if input("Are you sure you want to delete files in {folders}?") in ["yes", "y"]:
+    if input(f"Are you sure you want to delete files in {folders}?") in ["yes", "y"]:
         for folder in folders:
             if Path(folder).exists():
                 shutil.rmtree(folder)

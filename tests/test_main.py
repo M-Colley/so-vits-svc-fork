@@ -19,6 +19,18 @@ class TestMain(TestCase):
         import so_vits_svc_fork.preprocessing.preprocess_split
         import so_vits_svc_fork.train  # noqa
 
+    def test_clean_prompt_names_folders(self):
+        from click.testing import CliRunner
+
+        from so_vits_svc_fork.__main__ import cli
+
+        runner = CliRunner()
+        with runner.isolated_filesystem():
+            result = runner.invoke(cli, ["clean"], input="n\n")
+
+        self.assertEqual(result.exit_code, 0, result.output)
+        self.assertIn("['dataset', 'filelists', 'logs']", result.output)
+
     def test_infer(self):
         if IS_CI:
             raise SkipTest("Skip inference test on CI")
